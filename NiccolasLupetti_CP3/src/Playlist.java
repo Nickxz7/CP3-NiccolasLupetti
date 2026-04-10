@@ -1,0 +1,75 @@
+import java.util.ArrayList;
+
+public class Playlist {
+
+    private String nome;
+    private ArrayList<Musica> musicas;
+
+    // Construtor padrão
+    public Playlist() {
+        this("Sem nome");
+    }
+
+    // Construtor parametrizado
+    public Playlist(String nome) {
+        setNome(nome);
+        this.musicas = new ArrayList<>();
+    }
+
+    // Getters
+    public String getNome() {
+        return nome;
+    }
+
+    public ArrayList<Musica> getMusicas() {
+        return new ArrayList<>(musicas); // cópia defensiva
+    }
+
+    // Setter com validação
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome da playlist não pode ser vazio.");
+        }
+        this.nome = nome.trim();
+    }
+
+    // Métodos
+    public void adicionarMusica(Musica musica) {
+        if (musica == null) {
+            throw new IllegalArgumentException("Música inválida.");
+        }
+        musicas.add(musica);
+    }
+
+    public void removerMusica(int indice) {
+        if (indice >= 0 && indice < musicas.size()) {
+            musicas.remove(indice);
+        } else {
+            System.out.println("Índice inválido.");
+        }
+    }
+
+    public void listarMusicas() {
+        if (musicas.isEmpty()) {
+            System.out.println("Playlist vazia.");
+            return;
+        }
+
+        for (int i = 0; i < musicas.size(); i++) {
+            System.out.print((i + 1) + ". ");
+            musicas.get(i).exibir();
+        }
+    }
+
+    public int getDuracaoTotal() {
+        int total = 0;
+        for (Musica m : musicas) {
+            total += m.getDuracaoSegundos();
+        }
+        return total;
+    }
+
+    public int getQuantidadeMusicas() {
+        return musicas.size();
+    }
+}
